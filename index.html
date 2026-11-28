@@ -64,16 +64,17 @@
     }
     .hero {
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
       align-items: end;
       gap: 56px;
       padding-bottom: 76px;
     }
+    .hero-title { container-type: inline-size; }
     h1 {
-      max-width: 680px;
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(42px, 7.2vw, 76px);
+      font-size: min(76px, 15cqi);
+      white-space: nowrap;
       font-weight: 400;
       letter-spacing: -.065em;
       line-height: .98;
@@ -194,7 +195,6 @@
       nav a { font-size: 12px; }
       main { padding: 58px 0 70px; }
       .hero { grid-template-columns: 1fr; gap: 25px; padding-bottom: 54px; }
-      h1 { font-size: clamp(38px, 10vw, 64px); }
       .hero-note { max-width: 390px; font-size: 15px; }
       .section { grid-template-columns: 1fr; gap: 18px; padding: 30px 0; }
       .project { padding: 21px; }
@@ -221,7 +221,7 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="page-title">
-        <div>
+        <div class="hero-title">
           <p class="eyebrow">Applied Artificial Intelligence</p>
           <h1 id="page-title">Kim Ah Hyeon</h1>
         </div>
